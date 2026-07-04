@@ -249,7 +249,6 @@ if (matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion
         cy = ty;
     let ax = tx,
         ay = ty;
-    let woke = false;
 
     addEventListener("mousemove", e => {
         tx = e.clientX;
@@ -257,10 +256,6 @@ if (matchMedia("(pointer:fine)").matches && !matchMedia("(prefers-reduced-motion
     }, {
         passive: true
     });
-    document.addEventListener("mouseleave", () => {
-        woke = false;
-    });
-
     (function frame() {
         cx += (tx - cx) * .18;
         cy += (ty - cy) * .18;
