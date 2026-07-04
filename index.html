@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Personnel Record — Joshua Irwanto</title>
+<meta name="description" content="Personnel dossier of a Computer Science undergraduate. Designer · Developer · Computer Scientist." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div class="atmos" aria-hidden="true">
+  <div class="atmos__grid"></div>
+  <div class="atmos__spot"></div>
+  <div class="atmos__noise"></div>
+</div>
+
+<div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading personnel file">
+  <div class="loader__inner">
+    <div class="loader__line" id="loaderLine">Initializing secure connection<span class="loader__caret">&nbsp;</span></div>
+    <div class="loader__bar"><div class="loader__fill" id="loaderFill"></div></div>
+    <div class="loader__status">
+      <span id="loaderPct">000%</span>
+      <span class="loader__authorized" id="loaderAuth">ACCESS AUTHORIZED</span>
+    </div>
+  </div>
+  <button class="loader__skip" id="loaderSkip">SKIP →</button>
+</div>
+
+<header class="nav" id="nav">
+  <div class="nav__row">
+    <div class="logo" id="logo" title="Double-click for diagnostics">
+      <span class="logo__mark">J</span>
+      <span>PERSONNEL&nbsp;//&nbsp;ARCHIVE</span>
+    </div>
+    <nav aria-label="Sections">
+      <ul class="nav__tabs" id="tabs">
+        <li><a class="nav__tab" href="#profile" aria-label="Profile">Profile</a></li>
+        <li><a class="nav__tab" href="#capabilities" aria-label="Skills and capabilities">Capabilities</a></li>
+        <li><a class="nav__tab" href="#operations" aria-label="Projects">Operations</a></li>
+        <li><a class="nav__tab" href="#log" aria-label="Experience timeline">Mission Log</a></li>
+        <li><a class="nav__tab" href="#education" aria-label="Education">Education</a></li>
+        <li><a class="nav__tab" href="#recruitment" aria-label="Contact">Recruitment</a></li>
+      </ul>
+    </nav>
+    <div class="nav__clear" id="clearance" title="Clearance level">CLEARANCE&nbsp;<b>PUBLIC</b></div>
+    <button class="nav__toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<div class="nav__overlay" id="overlay" aria-hidden="true">
+  <a class="nav__overlay-link" href="#profile">Profile</a>
+  <a class="nav__overlay-link" href="#capabilities">Capabilities</a>
+  <a class="nav__overlay-link" href="#operations">Operations</a>
+  <a class="nav__overlay-link" href="#log">Mission Log</a>
+  <a class="nav__overlay-link" href="#education">Education</a>
+  <a class="nav__overlay-link" href="#recruitment">Recruitment</a>
+</div>
+
+<main>
+<section class="hero wrap" id="top">
+  <div class="hero__grid">
+    <p class="hero__kicker reveal">Personnel Record · File No. 0427-A</p>
+    <h1 class="hero__title reveal" data-delay="1">Joshua <span class="crimson">Irwanto</span></h1>
+    <div class="hero__roles reveal" data-delay="2">
+      <span>Designer</span><span>Developer</span><span>Computer Scientist</span>
+    </div>
+    <div class="hr-divider reveal" data-delay="2"></div>
+    <div class="hero__meta reveal" data-delay="3">
+      <div><div class="meta__k">Status</div><div class="meta__v live"><span class="dot"></span>Available · Internship</div></div>
+      <div><div class="meta__k">Clearance</div><div class="meta__v" id="heroClear">Public</div></div>
+      <div><div class="meta__k">Location</div><div class="meta__v">Indonesia · UTC+7</div></div>
+    </div>
+    <div class="cta-row reveal" data-delay="3">
+      <a class="btn btn--primary magnetic" href="#operations">View Operations</a>
+      <a class="btn btn--ghost magnetic" href="#" id="resumeBtn">↓ Download Resume</a>
+    </div>
+    <div class="hero__portrait reveal" data-delay="2">
+      <div class="portrait" id="portrait">
+        <div class="portrait__img">
+          <img src="asset/portrait.png" alt="portrait">
+        </div>
+        <div class="portrait__scan"></div>
+        <span class="portrait__corner tl"></span><span class="portrait__corner tr"></span>
+        <span class="portrait__corner bl"></span><span class="portrait__corner br"></span>
+        <div class="portrait__tag"><span>SUBJECT 0427-A</span><span>GRAYSCALE</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad wrap" id="profile">
+  <p class="eyebrow reveal">01 · Identity</p>
+  <h2 class="section-title reveal" data-delay="1">Personnel Summary</h2>
+  <div class="record-grid reveal" data-delay="2">
+    <div class="record"><div class="record__k">Designation</div><div class="record__v">Joshua M. Irwanto</div><div class="record__extra">Last verified · this session</div></div>
+    <div class="record"><div class="record__k">Occupation</div><div class="record__v">CS Undergraduate</div><div class="record__extra">Year 3 · GPA on file</div></div>
+    <div class="record"><div class="record__k">Primary Focus</div><div class="record__v">Software Engineering</div><div class="record__extra">Systems · Web · Tooling</div></div>
+    <div class="record"><div class="record__k">Secondary Focus</div><div class="record__v">Interface Design</div><div class="record__extra">Design systems · Motion</div></div>
+    <div class="record"><div class="record__k">Objective</div><div class="record__v">Seeking Internship</div><div class="record__extra">Summer & part-time</div></div>
+    <div class="record"><div class="record__k">Disposition</div><div class="record__v">Available</div><div class="record__extra">Response time · &lt; 24h</div></div>
+  </div>
+</section>
+
+<section class="section-pad wrap" id="capabilities">
+  <p class="eyebrow reveal">02 · Capabilities</p>
+  <h2 class="section-title reveal" data-delay="1">Capability Modules</h2>
+  <div class="cap-grid reveal" data-delay="2">
+    <div class="cap">
+      <div class="cap__head"><div class="cap__name">Frontend</div><div class="cap__status">ACTIVE</div></div>
+      <div class="cap__tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">React</span></div>
+      <div class="cap__more">Also: TypeScript, accessibility (WCAG), responsive systems, vanilla-first animation.</div>
+    </div>
+    <div class="cap">
+      <div class="cap__head"><div class="cap__name">Backend</div><div class="cap__status">ACTIVE</div></div>
+      <div class="cap__tags"><span class="tag">Node.js</span><span class="tag">Laravel</span><span class="tag">Python</span><span class="tag">REST</span></div>
+      <div class="cap__more">Also: PostgreSQL, MySQL, auth flows, API design, basic Docker.</div>
+    </div>
+    <div class="cap">
+      <div class="cap__head"><div class="cap__name">Systems & CS</div><div class="cap__status">ACTIVE</div></div>
+      <div class="cap__tags"><span class="tag">C / C++</span><span class="tag">Compilers</span><span class="tag">Algorithms</span><span class="tag">Control</span></div>
+      <div class="cap__more">Also: LLVM IR, data structures, MATLAB, numerical methods.</div>
+    </div>
+    <div class="cap">
+      <div class="cap__head"><div class="cap__name">Design & Tooling</div><div class="cap__status">ACTIVE</div></div>
+      <div class="cap__tags"><span class="tag">Figma</span><span class="tag">Git</span><span class="tag">Design Systems</span><span class="tag">Prototyping</span></div>
+      <div class="cap__more">Also: wireframing, motion specs, component libraries, handoff.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad wrap" id="operations">
+  <p class="eyebrow reveal">03 · Field Record</p>
+  <h2 class="section-title reveal" data-delay="1">Operations</h2>
+  <div class="ops-grid reveal" data-delay="2" id="opsGrid"></div>
+</section>
+
+<section class="section-pad wrap" id="log">
+  <p class="eyebrow reveal">04 · Chronology</p>
+  <h2 class="section-title reveal" data-delay="1">Mission Log</h2>
+  <div class="log reveal" data-delay="2">
+    <div class="log__item"><span class="log__node"></span><div class="log__year">2023</div><div class="log__title">Enlisted · Computer Science</div><div class="log__desc">Began undergraduate program. First systems and data-structures coursework.</div></div>
+    <div class="log__item"><span class="log__node"></span><div class="log__year">2024</div><div class="log__title">Sorting Visualizer · Deployed</div><div class="log__desc">Built an algorithm visualization tool in vanilla JS. First public release.</div></div>
+    <div class="log__item"><span class="log__node"></span><div class="log__year">2025</div><div class="log__title">Compiler & Control Systems</div><div class="log__desc">LLVM IR annotation; MPC trajectory controller for autonomous vehicles in MATLAB.</div></div>
+    <div class="log__item"><span class="log__node"></span><div class="log__year">2025</div><div class="log__title">Fullstack Internship · Secured</div><div class="log__desc">Paid fullstack developer role. Production web work on a live platform.</div></div>
+    <div class="log__item now"><span class="log__node"></span><div class="log__year">PRESENT</div><div class="log__title">Active · Seeking Engagement</div><div class="log__desc">Open to summer internships and graduate SWE roles.</div></div>
+  </div>
+</section>
+
+<section class="section-pad wrap" id="education">
+  <p class="eyebrow reveal">05 · Verified Records</p>
+  <h2 class="section-title reveal" data-delay="1">Education & Commendations</h2>
+  <div class="two-col">
+    <div class="official reveal" data-delay="2">
+      <div class="official__inst">BINUS University</div>
+      <div class="official__deg">B.Sc. Computer Science</div>
+      <div class="official__row"><span>Duration</span><b>2023 — 2027</b></div>
+      <div class="official__row"><span>Coursework</span><b>Compilers · Control · Algorithms</b></div>
+      <div class="official__row"><span>Standing</span><b>Good Standing</b></div>
+      <div class="official__row"><span>Campus</span><b>Alam Sutera</b></div>
+    </div>
+    <div class="reveal" data-delay="3">
+      <div class="award"><span class="award__badge">✓</span><div><div class="award__t">Dean's List Recognition</div><div class="award__d">Academic year on file</div></div><span class="award__verify">VERIFIED</span></div>
+      <div class="award"><span class="award__badge">✓</span><div><div class="award__t">Exchange Program · China</div><div class="award__d">International study placement</div></div><span class="award__verify">VERIFIED</span></div>
+      <div class="award"><span class="award__badge">✓</span><div><div class="award__t">HSK Mandarin · Level 3–4</div><div class="award__d">Language proficiency</div></div><span class="award__verify">VERIFIED</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad wrap" id="recruitment">
+  <div class="recruit reveal">
+    <div class="recruit__avail"><span class="dot"></span>Accepting Internship Opportunities</div>
+    <h2 class="recruit__title">Recruitment Channel</h2>
+    <div class="recruit__channels">
+      <a class="channel" href="mailto:hello@example.com">EMAIL</a>
+      <a class="channel" href="#" rel="noopener">GITHUB</a>
+      <a class="channel" href="#" rel="noopener">LINKEDIN</a>
+      <a class="channel" href="#" id="resumeBtn2">RESUME</a>
+    </div>
+    <a class="btn btn--primary magnetic" href="mailto:hello@example.com">Initiate Contact →</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer wrap">
+  <div class="footer__row">
+    <span>PERSONNEL FILE CLOSED</span>
+    <span>© 2026 JOSHUA M. IRWANTO · ALL RECORDS SEALED</span>
+  </div>
+</footer>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal__scrim" id="modalScrim"></div>
+  <div class="modal__panel">
+    <div class="modal__head">
+      <div><div class="modal__meta" id="modalMeta"></div><h3 class="modal__title" id="modalTitle"></h3></div>
+      <button class="modal__close" id="modalClose">CLOSE ✕</button>
+    </div>
+    <div class="modal__body" id="modalBody"></div>
+    <div class="modal__links" id="modalLinks"></div>
+  </div>
+</div>
+
+<div class="panel" id="agentPanel">
+  <div class="panel__title">DEVELOPER STATISTICS <button id="agentClose">✕</button></div>
+  <div class="panel__row"><span>Commits (12mo)</span><b id="statCommits">—</b></div>
+  <div class="panel__row"><span>Languages</span><b>7</b></div>
+  <div class="panel__row"><span>Operations logged</span><b>4</b></div>
+  <div class="panel__row"><span>Coffee ↔ Code ratio</span><b>1 : 1.4</b></div>
+  <div class="panel__row"><span>Uptime</span><b id="statUptime">—</b></div>
+</div>
+<div class="panel" id="diagPanel">
+  <div class="panel__title">SYSTEM DIAGNOSTICS <button id="diagClose">✕</button></div>
+  <div class="panel__row"><span>Render engine</span><b id="diagEngine">—</b></div>
+  <div class="panel__row"><span>Viewport</span><b id="diagView">—</b></div>
+  <div class="panel__row"><span>Frame budget</span><b>16.6 ms</b></div>
+  <div class="panel__row"><span>Reduced motion</span><b id="diagRM">—</b></div>
+  <div class="panel__row"><span>Integrity</span><b style="color:var(--accent)">NOMINAL</b></div>
+</div>
+
+<div class="cursor-dot" id="cursor" aria-hidden="true"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
