@@ -1,4 +1,3 @@
-
 const OPS = [
     {
         id: "OPERATION 001",
@@ -54,16 +53,16 @@ const OPS = [
     },
     {
         id: "OPERATION 004",
-        name: "Portfolio Dashboard",
-        status: "SUCCESS",
-        obj: "Personal portfolio and project showcase dashboard with analytics and project filtering.",
-        stack: ["React", "Tailwind CSS", "JavaScript", "REST API"],
+        name: "Portfolio Website",
+        status: "DEPLOYED",
+        obj: "Personal portfolio website showcasing projects, skills, and professional experience.",
+        stack: ["HTML", "CSS", "JavaScript", "Vanilla"],
         image: "asset/ops/portfolio.png",
         report: {
-            overview: "A comprehensive portfolio dashboard that showcases projects, skills, and achievements with dynamic content management and filtering capabilities.",
-            problem: "Need for a centralized platform to display and manage multiple projects, track their status, and provide comprehensive project details to potential collaborators.",
-            approach: "Developed a React-based dashboard with modular project cards, advanced filtering by technology and status, and integrated project metadata from a structured data source.",
-            outcome: "Created a professional portfolio platform that dynamically displays all projects with individual reports, links, and categorization for easy navigation and exploration."
+            overview: "A clean and responsive portfolio website built with vanilla HTML, CSS, and JavaScript. Displays all projects, technical skills, and professional achievements in an organized, easy-to-navigate format.",
+            problem: "Needed a lightweight, fast-loading personal portfolio to showcase projects and skills to potential employers and collaborators without framework overhead.",
+            approach: "Built a static portfolio site using vanilla web technologies for optimal performance. Organized projects by category, implemented responsive design for all devices, and integrated project details directly into the site structure.",
+            outcome: "Deployed a professional portfolio website that serves as a central hub for showcasing all completed projects, technical skills, and professional work with minimal dependencies."
         },
         links: [
             ["GitHub", "https://github.com/Joshua123895/portfolio"]
@@ -330,11 +329,3 @@ document.getElementById("logo").addEventListener("dblclick", () => {
 });
 document.getElementById("diagClose").addEventListener("click", () => document.getElementById("diagPanel").removeAttribute("data-open"));
 
-
-["resumeBtn", "resumeBtn2"].forEach(id => {
-    const b = document.getElementById(id);
-    if (b) b.addEventListener("click", e => {
-        e.preventDefault();
-        alert("Attach your resume PDF here — replace the # link in the markup.");
-    });
-});
