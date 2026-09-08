@@ -23,6 +23,7 @@ const OPS = [
         obj: "React-based itinerary planning application for organizing and managing travel plans.",
         stack: ["React", "JavaScript", "CSS", "Responsive Design"],
         image: "asset/ops/itinerary.png",
+        live: "https://itinerary.id",
         report: {
             overview: "A modern web application that enables users to create, organize, and manage detailed travel itineraries with an intuitive interface.",
             problem: "Travelers needed a centralized tool to plan multi-day trips, organize activities by date, and share itineraries efficiently.",
@@ -35,20 +36,20 @@ const OPS = [
     },
     {
         id: "OPERATION 003",
-        name: "Step Into Code",
+        name: "Kodetika",
         status: "IN_PROGRESS",
-        obj: "Interactive web platform for students to learn Python programming with hands-on coding exercises.",
+        obj: "Interactive web platform for students to learn Python, JavaScript and SQL through hands-on coding levels.",
         stack: ["React", "Python", "Node.js", "Vercel"],
-        image: "asset/ops/stepintocode.png",
+        image: "asset/ops/kodetika.png",
+        live: "https://kodetika.vercel.app",
         report: {
-            overview: "An educational platform designed to teach Python fundamentals through interactive lessons, real-time code execution, and immediate feedback mechanisms.",
-            problem: "Students learning Python needed an accessible, browser-based environment with guided exercises and instant feedback without complex setup.",
-            approach: "Built a React frontend with integrated Python sandbox environment, allowing students to write, execute, and test code directly in the browser with structured lessons.",
-            outcome: "Currently in active development with a functional learning interface where students can progress through Python tutorials and complete coding challenges."
+            overview: "An educational platform designed to teach programming fundamentals through interactive lessons, real-time code execution, and immediate feedback mechanisms.",
+            problem: "Students learning to code needed an accessible, browser-based environment with guided exercises and instant feedback without complex setup.",
+            approach: "Built a React frontend with an integrated sandbox environment, allowing students to write, execute, and test code directly in the browser across a structured ladder of levels.",
+            outcome: "Currently in active development, with hundreds of Python, JavaScript and SQL levels students can work through, checked the moment they hit run."
         },
         links: [
-            ["Live", "https://stepintocode.vercel.app"],
-            ["GitHub", "https://github.com/Joshua123895/Step-Into-Code"]
+            ["Live", "https://kodetika.vercel.app"]
         ]
     },
     {
@@ -58,6 +59,8 @@ const OPS = [
         obj: "Personal portfolio website showcasing projects, skills, and professional experience.",
         stack: ["HTML", "CSS", "JavaScript", "Vanilla"],
         image: "asset/ops/portfolio.png",
+        live: "https://joshua123895.github.io/portfolio/",
+        shotWait: 4000,
         report: {
             overview: "A clean and responsive portfolio website built with vanilla HTML, CSS, and JavaScript. Displays all projects, technical skills, and professional achievements in an organized, easy-to-navigate format.",
             problem: "Needed a lightweight, fast-loading personal portfolio to showcase projects and skills to potential employers and collaborators without framework overhead.",
@@ -71,6 +74,83 @@ const OPS = [
 ];
 
 
+/* Live previews.
+   Operations with a `live` URL show a screenshot of the deployed site instead
+   of the PNG committed to asset/ops, so a card follows the real site without
+   an edit here. The capture runs at a 1440x810 viewport — a laptop screen, and
+   the same 16:9 the card crops to — rather than the tall window a capture
+   service defaults to. The committed PNG stays as the fallback if the capture
+   is slow or unavailable. */
+const SHOT_VIEWPORT = [1440, 810];
+const SHOT_MAX_AGE_HOURS = 1;
+const SHOT_TIMEOUT_MS = 25000;
+
+/* This page is the subject of a capture. Set on every URL handed to the
+   service, so a site can recognise its own screenshot run: this one skips the
+   intro and its own live previews, which keeps the shot to the finished page
+   and stops the portfolio card from photographing itself in a loop. */
+const BEING_SHOT = new URLSearchParams(location.search).has("shot");
+
+/* The service caches by URL, so stamp the target with the current hour: a new
+   stamp means a fresh capture, and every visitor inside the hour shares one. */
+function shotURL(op) {
+    const stamp = Math.floor(Date.now() / (SHOT_MAX_AGE_HOURS * 3600e3));
+    const q = new URLSearchParams({
+        url: op.live + (op.live.includes("?") ? "&" : "?") + "shot=" + stamp,
+        screenshot: "true",
+        embed: "screenshot.url",
+        meta: "false",
+        type: "png",
+        "viewport.width": SHOT_VIEWPORT[0],
+        "viewport.height": SHOT_VIEWPORT[1]
+    });
+    // Sites that open on an animation need a beat before they are worth shooting.
+    if (op.shotWait) q.set("waitFor", op.shotWait);
+    return "https://api.microlink.io/?" + q;
+}
+
+function mountLiveShot(visual, op) {
+    const img = visual.querySelector("img");
+    const probe = new Image();
+    let settled = false;
+
+    function stop(ok) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        visual.removeAttribute("data-shot-loading");
+        visual.dataset.shotAt = String(Date.now());
+        if (ok) {
+            img.src = probe.src;
+            visual.setAttribute("data-shot-live", "");
+        }
+    }
+    const timer = setTimeout(() => stop(false), SHOT_TIMEOUT_MS);
+
+    visual.setAttribute("data-shot-loading", "");
+    probe.onload = () => stop(true);
+    probe.onerror = () => stop(false);
+    probe.src = shotURL(op);
+}
+
+/* Operations sit below the fold, so hold the capture request until the card is
+   close to view rather than spending it on visitors who never scroll down. */
+const liveShots = new Map();
+const shotObserver = new IntersectionObserver(es => {
+    es.forEach(e => {
+        if (!e.isIntersecting) return;
+        shotObserver.unobserve(e.target);
+        mountLiveShot(e.target, liveShots.get(e.target));
+    });
+}, {
+    rootMargin: "400px 0px"
+});
+
+function watchLiveShot(visual, op) {
+    liveShots.set(visual, op);
+    shotObserver.observe(visual);
+}
+
 const grid = document.getElementById("opsGrid");
 OPS.forEach((op, i) => {
     const card = document.createElement("article");
@@ -79,7 +159,9 @@ OPS.forEach((op, i) => {
     card.setAttribute("role", "button");
     card.setAttribute("aria-label", "Open case file: " + op.name);
     card.innerHTML = `
-    <div class="op__visual"><img src="${op.image}" alt="${op.name}" loading="lazy"></div>
+    <div class="op__visual"><img src="${op.image}" alt="${op.name}" loading="lazy">
+      ${op.live ? `<span class="op__shot" title="Live screenshot of ${op.live}"><span class="dot"></span>LIVE</span>` : ""}
+    </div>
     <div class="op__body">
       <div class="op__top"><span class="op__id">${op.id}</span>
         <span class="op__badge"><span class="dot"></span>${op.status}</span></div>
@@ -88,6 +170,7 @@ OPS.forEach((op, i) => {
       <div class="op__stack">${op.stack.map(t=>`<span class="tag">${t}</span>`).join("")}</div>
       <span class="op__open">OPEN CASE FILE <span>→</span></span>
     </div>`;
+    if (op.live && !BEING_SHOT) watchLiveShot(card.querySelector(".op__visual"), op);
     card.addEventListener("click", () => openModal(op));
     card.addEventListener("keydown", e => {
         if (e.key === "Enter" || e.key === " ") {
@@ -96,6 +179,16 @@ OPS.forEach((op, i) => {
         }
     });
     grid.appendChild(card);
+});
+
+/* A tab left open for hours would otherwise keep showing the shot it loaded
+   on first paint, so re-check once the capture cache could have turned over. */
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    const stale = Date.now() - SHOT_MAX_AGE_HOURS * 3600e3;
+    liveShots.forEach((op, visual) => {
+        if (visual.dataset.shotAt && Number(visual.dataset.shotAt) < stale) mountLiveShot(visual, op);
+    });
 });
 
 const modal = document.getElementById("modal");
@@ -138,7 +231,7 @@ document.addEventListener("keydown", e => {
         auth = document.getElementById("loaderAuth"),
         skip = document.getElementById("loaderSkip");
     const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
-    const seen = sessionStorage.getItem("dossier_seen");
+    const seen = sessionStorage.getItem("dossier_seen") || BEING_SHOT;
 
     function finish() {
         loader.setAttribute("hidden", "");
